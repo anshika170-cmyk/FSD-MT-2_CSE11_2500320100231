@@ -148,3 +148,51 @@ export const getRoomByNumber = async (req, res, next) => {
         next(error);
     }
 };
+export const updateCustomer = async (req, res, next) => {
+    try {
+        const customer = await Customer.findByIdAndUpdate(
+            req.params.id,
+            req.body,
+            {
+                new: true,
+                runValidators: true
+            }
+        );
+
+        if (!customer) {
+            return res.status(404).json({
+                success: false,
+                message: "Customer not found"
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "Customer updated successfully",
+            data: customer
+        });
+
+    } catch (error) {
+        next(error);
+    }
+};
+export const deleteCustomer = async (req, res, next) => {
+    try {
+        const customer = await Customer.findByIdAndDelete(req.params.id);
+
+        if (!customer) {
+            return res.status(404).json({
+                success: false,
+                message: "Customer not found"
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "Customer deleted successfully"
+        });
+
+    } catch (error) {
+        next(error);
+    }
+};
